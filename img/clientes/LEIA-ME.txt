@@ -1,0 +1,9 @@
+LOGOS DOS CLIENTES (rodam no rodapé do site)
+
+1) Coloque aqui as logos (PNG ou WEBP com fundo transparente, ~400 px de largura, de preferência).
+2) Abra clientes.json e liste os nomes dos arquivos, assim:
+   ["atlhetico.png", "cha-e-arte.png", "hotel-san-juan.webp"]
+   (ou com nome: [{"arquivo":"cha-e-arte.png","nome":"Chá e Arte"}])
+3) Publique o site de novo. Enquanto a lista estiver vazia, a faixa não aparece.
+
+Só use logo de cliente que autorizou aparecer no site.
