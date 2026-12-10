@@ -102,7 +102,7 @@ footer a{font-size:13px}.bq{display:inline-block;width:.75em;height:.75em;margin
 <div class="wrap">
 <header class="top">
   <a href="https://tangiblegraph.com.br/" aria-label="Tangible Estúdio de Produção Gráfica, página inicial"><img src="img/logo.webp" width="175" height="46" alt="Tangible Estúdio de Produção Gráfica"></a>
-  <span class="topo-acoes"><a class="btn azul pq" href="saas.html" rel="noopener">Área do cliente</a><a class="btn verde pq" data-zap href="https://wa.me/5541991903937?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">💬 Chamar no WhatsApp</a></span>
+  <span class="topo-acoes"><a class="btn azul pq" href="saas.html">Sistema Tangible · em breve</a><a class="btn verde pq" data-zap href="https://wa.me/5541991903937?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">💬 Chamar no WhatsApp</a></span>
 </header>
 <main>
 <section class="hero">
@@ -171,7 +171,7 @@ footer a{font-size:13px}.bq{display:inline-block;width:.75em;height:.75em;margin
 
 <footer>
   <span>© Tangible Estúdio de Produção Gráfica · <a class="end" href="https://www.google.com/maps/search/?api=1&amp;query=Tangible%20Gr%C3%A1fica%20Digital%2C%20Rua%20Francisco%20Torres%20268%2C%20Curitiba%20PR" target="_blank" rel="noopener">Rua Francisco Torres, 268 · Curitiba/PR</a> · Segunda a sexta, das 10h às 12h30 e das 13h30 às 19h</span>
-  <span><a href="saas.html" rel="noopener">Área do cliente</a> · <a href="privacidade.html">Política de Privacidade</a> · <span class="ver" title="versão do sistema">v1.9.<wbr>325<span class="bq" title="ajuste #d6336c" style="background:#d6336c"></span></span></span>
+  <span><a href="saas.html">Sistema Tangible (em breve)</a> · <a href="privacidade.html">Política de Privacidade</a> · <span class="ver" title="versão do sistema">v1.9.<wbr>325<span class="bq" title="ajuste #d6336c" style="background:#d6336c"></span></span></span>
 <span class="mais">Também em Curitiba: <a href="adesivos-personalizados-curitiba">adesivos</a> · <a href="panfletos-flyers-curitiba">panfletos</a> · <a href="folders-curitiba">folders</a> · <a href="cartao-de-visita-curitiba">cartão de visita</a> · <a href="blocos-receituarios-curitiba">blocos</a> · <a href="kits-promocionais">cadernos, agendas e mais</a> · <a href="https://www.instagram.com/tangible_graph" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.google.com/maps?cid=8710548496004785559" target="_blank" rel="noopener">Avaliações no Google</a></span>
 </footer>
 </div>
@@ -180,22 +180,26 @@ footer a{font-size:13px}.bq{display:inline-block;width:.75em;height:.75em;margin
 <span><button id="ckSim" style="background:#ffd400;color:#1d1d1b">Aceitar</button> <button id="ckNao" style="background:#444;color:#fff">Recusar</button></span></div>
 <script>
 /* ===== Medição para Google Ads e Meta Ads =====
-   Preencha os IDs abaixo (deixe '' para não carregar nada). Os códigos só carregam depois que a pessoa aceita os cookies.
+   Preencha os IDs abaixo (deixe '' para não carregar nada). GA4/Ads carregam sempre em Consent Mode v2 (tudo 'denied' até aceitar, sem cookies); Meta só carrega após aceitar.
    ga4: 'G-XXXXXXXXXX'   gads: 'AW-XXXXXXXXXX'   gadsConv: 'AW-XXXXXXXXXX/rotulo'   meta: 'ID do pixel' */
 var TG={ga4:'G-5JZTKTBXHW',gads:'',gadsConv:'',meta:''};
 (function(){
   var ligado=TG.ga4||TG.gads||TG.meta,ck=document.getElementById('ck'),K='tg_ck';
   function ler(){try{return localStorage.getItem(K)}catch(e){return null}}
   function gravar(v){try{localStorage.setItem(K,v)}catch(e){}}
+  /* Consent Mode v2: gtag carrega sempre; armazenamento negado até a pessoa aceitar */
+  var OK={ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'};
+  window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};
+  gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
+  if(ler()==='sim')gtag('consent','update',OK);
+  if(TG.ga4||TG.gads){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+(TG.ga4||TG.gads);document.head.appendChild(s);
+    gtag('js',new Date());if(TG.ga4)gtag('config',TG.ga4);if(TG.gads)gtag('config',TG.gads);}
   function carrega(){
-    if(TG.ga4||TG.gads){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+(TG.ga4||TG.gads);document.head.appendChild(s);
-      window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());
-      if(TG.ga4)gtag('config',TG.ga4);if(TG.gads)gtag('config',TG.gads);}
     if(TG.meta){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
       t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',TG.meta);fbq('track','PageView');}
   }
   if(ligado){var v=ler();if(v==='sim')carrega();else if(v===null){ck.style.display='flex';
-    document.getElementById('ckSim').onclick=function(){gravar('sim');ck.style.display='none';carrega()};
+    document.getElementById('ckSim').onclick=function(){gravar('sim');ck.style.display='none';gtag('consent','update',OK);carrega()};
     document.getElementById('ckNao').onclick=function(){gravar('nao');ck.style.display='none'}}}
   /* clique no WhatsApp = conversão; leva a origem do anúncio na mensagem, para o atendimento saber de onde veio */
   var q=new URLSearchParams(location.search),org='';

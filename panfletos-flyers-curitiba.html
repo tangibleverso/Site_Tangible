@@ -506,7 +506,7 @@ footer{padding-top:22px}
 <div class="wrap">
 <p class="aviso">Algumas imagens são representativas, enviadas por clientes, e podem ter tratamento ou acabamento feito por IA.</p>
 <footer>© Tangible Estúdio de Produção Gráfica · Rua Francisco Torres, 268 · Curitiba/PR · Segunda a sexta, das 10h às 12h30 e das 13h30 às 19h<br>
-<a href="https://tangiblegraph.com.br/">Início</a><a href="privacidade.html">Política de Privacidade</a><a href="https://www.instagram.com/tangible_graph" target="_blank" rel="noopener">Instagram</a><a href="https://www.google.com/maps?cid=8710548496004785559" target="_blank" rel="noopener">Avaliações no Google</a>
+<a href="https://tangiblegraph.com.br/">Início</a><a href="privacidade.html">Política de Privacidade</a><a href="saas.html">Sistema Tangible (em breve)</a><a href="https://www.instagram.com/tangible_graph" target="_blank" rel="noopener">Instagram</a><a href="https://www.google.com/maps?cid=8710548496004785559" target="_blank" rel="noopener">Avaliações no Google</a>
 <span class="mais"><a href="adesivos-personalizados-curitiba">Adesivos</a><a href="cartao-de-visita-curitiba">Cartão de visita</a><a href="blocos-receituarios-curitiba">Blocos, receituários, cadernos e agendas</a><a href="credencial-com-cordao-curitiba">Credencial com cordão</a><a href="calendarios-personalizados-curitiba">Calendários</a><a href="planner-personalizado-curitiba">Planners</a><a href="kits-promocionais">Todos os produtos</a></span></footer>
 </div>
 <a class="btn zap-fixo" data-zap href="https://wa.me/5541991903937?text=Ol%C3%A1%21%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.4-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.6.3.1.2.1.8-.1 1.3z"/></svg> Pedir orçamento</a>
@@ -514,22 +514,26 @@ footer{padding-top:22px}
 <span><button id="ckSim" style="background:#ffd400;color:#1d1d1b">Aceitar</button> <button id="ckNao" style="background:#444;color:#fff">Recusar</button></span></div>
 <script>
 /* ===== Medição para Google Ads e Meta Ads =====
-   Preencha os IDs abaixo (deixe '' para não carregar nada). Os códigos só carregam depois que a pessoa aceita os cookies.
+   Preencha os IDs abaixo (deixe '' para não carregar nada). GA4/Ads carregam sempre em Consent Mode v2 (tudo 'denied' até aceitar, sem cookies); Meta só carrega após aceitar.
    ga4: 'G-XXXXXXXXXX'   gads: 'AW-XXXXXXXXXX'   gadsConv: 'AW-XXXXXXXXXX/rotulo'   meta: 'ID do pixel' */
 var TG={ga4:'G-5JZTKTBXHW',gads:'',gadsConv:'',meta:''};
 (function(){
   var ligado=TG.ga4||TG.gads||TG.meta,ck=document.getElementById('ck'),K='tg_ck';
   function ler(){try{return localStorage.getItem(K)}catch(e){return null}}
   function gravar(v){try{localStorage.setItem(K,v)}catch(e){}}
+  /* Consent Mode v2: gtag carrega sempre; armazenamento negado até a pessoa aceitar */
+  var OK={ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'};
+  window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};
+  gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
+  if(ler()==='sim')gtag('consent','update',OK);
+  if(TG.ga4||TG.gads){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+(TG.ga4||TG.gads);document.head.appendChild(s);
+    gtag('js',new Date());if(TG.ga4)gtag('config',TG.ga4);if(TG.gads)gtag('config',TG.gads);}
   function carrega(){
-    if(TG.ga4||TG.gads){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+(TG.ga4||TG.gads);document.head.appendChild(s);
-      window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());
-      if(TG.ga4)gtag('config',TG.ga4);if(TG.gads)gtag('config',TG.gads);}
     if(TG.meta){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
       t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',TG.meta);fbq('track','PageView');}
   }
   if(ligado){var v=ler();if(v==='sim')carrega();else if(v===null){ck.style.display='flex';
-    document.getElementById('ckSim').onclick=function(){gravar('sim');ck.style.display='none';carrega()};
+    document.getElementById('ckSim').onclick=function(){gravar('sim');ck.style.display='none';gtag('consent','update',OK);carrega()};
     document.getElementById('ckNao').onclick=function(){gravar('nao');ck.style.display='none'}}}
   /* clique no WhatsApp = conversão; leva a origem do anúncio na mensagem, para o atendimento saber de onde veio */
   var q=new URLSearchParams(location.search),org='';
